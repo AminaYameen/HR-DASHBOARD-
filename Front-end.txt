@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HR Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --page-bg: #f4f5f6;
+      --muted: #8f98a3;
+      --accent: #111111;
+      --white: #ffffff;
+      --green: #2db34a;
+      --red: #e23b3b;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; background:var(--page-bg);color:var(--accent)}
+
+    /* Top header */
+    .topbar{background:#e9e9ea;padding:14px 0;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+    .container{width:1180px;max-width:calc(100% - 40px);margin:0 auto}
+    .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo-badge{background:#000;color:#fff;padding:8px 14px;border-radius:4px;font-weight:700;letter-spacing:.2px}
+
+    nav.nav{display:flex;gap:22px;align-items:center}
+    nav.nav a{color:#222;text-decoration:none;font-weight:600;font-size:14px}
+
+    .profile{width:42px;height:42px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .profile img{width:100%;height:100%;object-fit:cover}
+
+    main{padding:26px 0}
+
+    /* Analytics */
+    .section-title{font-size:22px;font-weight:700;margin:6px 0 18px}
+    .analytics{display:flex;gap:20px;align-items:stretch}
+
+    .stat-card{flex:1;background:var(--white);padding:18px;border-radius:10px;box-shadow:0 12px 30px rgba(15,15,15,.06);display:flex;align-items:center;justify-content:space-between;min-height:86px}
+    .stat-left{display:flex;gap:14px;align-items:center}
+    .stat-icon{width:56px;height:56px;border-radius:8px;background:#f6f7f8;display:flex;align-items:center;justify-content:center}
+    .stat-info p{margin:0;color:var(--muted);font-size:13px}
+    .stat-info h3{margin:6px 0 0;font-size:26px}
+    .delta{font-size:12px;color:var(--red);font-weight:600;margin-left:8px}
+
+    /* Listings */
+    .list-header{display:flex;align-items:center;justify-content:space-between;margin-top:28px;margin-bottom:10px}
+    .create-btn{background:#000;color:#fff;padding:10px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer}
+
+    .list-card{background:var(--white);border-radius:10px;box-shadow:0 14px 36px rgba(15,15,15,.06);overflow:hidden}
+
+    /* rows layout: number | name | applicants | status | actions */
+    .row{display:grid;grid-template-columns:72px 1fr 140px 140px 160px;align-items:center;padding:14px 18px;border-bottom:1px solid #eee}
+    .row:first-child{border-top-left-radius:10px;border-top-right-radius:10px}
+    .row:last-child{border-bottom:none;border-bottom-left-radius:10px;border-bottom-right-radius:10px}
+
+    .num-box{width:48px;height:48px;border-radius:8px;background:#f6f7f8;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .meta small{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
+    .meta strong{font-size:15px}
+    .applicants{font-size:14px;color:#222}
+    .status{font-weight:700}
+    .status.active{color:var(--green)}
+    .status.closed{color:var(--red)}
+
+    .actions{justify-self:end;display:flex;gap:14px;align-items:center}
+    .actions a{font-weight:700;text-decoration:none;color:#666}
+    .actions a.delete{color:var(--red)}
+
+    /* subtle left number column small label look */
+    .num-col{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+    .num-label{font-size:12px;color:var(--muted)}
+
+    /* responsiveness */
+    @media (max-width:1050px){
+      .container{max-width:calc(100% - 32px)}
+      .row{grid-template-columns:64px 1fr 120px 120px 140px}
+    }
+
+    @media (max-width:900px){
+      .analytics{flex-direction:column}
+      .stat-card{min-height:72px}
+      .row{grid-template-columns:56px 1fr;grid-row-gap:8px;padding:12px}
+      .applicants{grid-column:2}
+      .status{grid-column:2}
+      .actions{grid-column:2;justify-self:start;margin-top:6px}
+      .actions-row{display:flex;justify-content:space-between;margin-bottom:10px}
+    }
+
+    @media (max-width:480px){
+      .logo-badge{padding:6px 10px;font-size:14px}
+      nav.nav{display:none}
+      .section-title{font-size:18px}
+      .stat-info h3{font-size:20px}
+      .num-box{width:40px;height:40px}
+    }
+
+    /* tiny print adjustments to match look */
+    p,small{line-height:1}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="logo">
+        <div class="logo-badge">HR Dashboard</div>
+      </div>
+
+      <nav class="nav" aria-label="main navigation">
+        <a href="#">Home</a>
+        <a href="#">Job Applications</a>
+        <a href="#">Job Listings</a>
+        <a href="#">Analytics &amp; Reports</a>
+      </nav>
+
+      <div class="profile"><img src="https://i.pravatar.cc/100" alt="profile"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2 class="section-title">Analytics Overview</h2>
+      <div class="analytics">
+
+        <div class="stat-card">
+          <div class="stat-left">
+            <div class="stat-icon" aria-hidden>
+              <!-- briefcase -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 7H21V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V7Z" stroke="#6b6b6b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 7V5C8 3.89543 8.89543 3 10 3H14C15.1046 3 16 3.89543 16 5V7" stroke="#6b6b6b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <p>Active Jobs</p>
+              <h3>129 <span class="delta">-5%</span></h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-left">
+            <div class="stat-icon" aria-hidden>
+              <!-- mail icon -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 8L12 13L21 8" stroke="#6b6b6b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 6H3V18C3 19.1046 3.89543 20 5 20H19C20.1046 20 21 19.1046 21 18V6Z" stroke="#6b6b6b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <p>Applications</p>
+              <h3>8212 <span class="delta">-5%</span></h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-left">
+            <div class="stat-icon" aria-hidden>
+              <!-- star icon -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L14.9 8.7L22 9.5L16.5 14.1L18.2 21L12 17.6L5.8 21L7.5 14.1L2 9.5L9.1 8.7L12 2Z" stroke="#6b6b6b" stroke-width="0.7" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <p>Top Performing Job</p>
+              <h3>DevOps Engineer II</h3>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="listings">
+      <div class="list-header">
+        <h2 class="section-title">All Job Listings</h2>
+        <button class="create-btn">Create New Job</button>
+      </div>
+
+      <div class="list-card" role="table" aria-label="Job listings">
+
+        <div class="row" role="row">
+          <div class="num-col">
+            <div class="num-box">01</div>
+          </div>
+          <div class="meta">
+            <small>Name</small>
+            <strong>Senior Frontend Developer</strong>
+          </div>
+          <div class="applicants">Applicants<br><strong>34</strong></div>
+          <div class="status active">Status<br><strong>Active</strong></div>
+          <div class="actions">
+            <a href="#">View</a>
+            <a href="#">Edit</a>
+            <a href="#" class="delete">Delete</a>
+          </div>
+        </div>
+
+        <div class="row" role="row">
+          <div class="num-col"><div class="num-box">02</div></div>
+          <div class="meta"><small>Name</small><strong>Devops Engineer</strong></div>
+          <div class="applicants">Applicants<br><strong>1111</strong></div>
+          <div class="status closed">Status<br><strong>Closed</strong></div>
+          <div class="actions"><a href="#">View</a><a href="#">Edit</a><a href="#" class="delete">Delete</a></div>
+        </div>
+
+        <div class="row" role="row">
+          <div class="num-col"><div class="num-box">03</div></div>
+          <div class="meta"><small>Name</small><strong>Senior Backend Developer</strong></div>
+          <div class="applicants">Applicants<br><strong>535</strong></div>
+          <div class="status active">Status<br><strong>Active</strong></div>
+          <div class="actions"><a href="#">View</a><a href="#">Edit</a><a href="#" class="delete">Delete</a></div>
+        </div>
+
+        <div class="row" role="row">
+          <div class="num-col"><div class="num-box">04</div></div>
+          <div class="meta"><small>Name</small><strong>UI / UX Designer</strong></div>
+          <div class="applicants">Applicants<br><strong>6411</strong></div>
+          <div class="status closed">Status<br><strong>Closed</strong></div>
+          <div class="actions"><a href="#">View</a><a href="#">Edit</a><a href="#" class="delete">Delete</a></div>
+        </div>
+
+        <div class="row" role="row">
+          <div class="num-col"><div class="num-box">05</div></div>
+          <div class="meta"><small>Name</small><strong>Machine Learning Engineer</strong></div>
+          <div class="applicants">Applicants<br><strong>43</strong></div>
+          <div class="status active">Status<br><strong>Active</strong></div>
+          <div class="actions"><a href="#">View</a><a href="#">Edit</a><a href="#" class="delete">Delete</a></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</body>
+</html>
